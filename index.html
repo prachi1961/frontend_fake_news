@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span>Fake News Detection System</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Detect Fake News Using AI</h1>
+                <p class="hero-description">
+                    This system uses Machine Learning and Deep Learning models (SVM + RNN) 
+                    combined using Majority Voting to classify news as Fake or Real.
+                </p>
+                
+                <!-- Input Section -->
+                <div class="input-section">
+                    <label for="news-input" class="input-label">Paste your news article below:</label>
+                    <textarea 
+                        id="news-input" 
+                        class="news-textarea" 
+                        placeholder="Enter or paste the news article text here to analyze its authenticity..."
+                        rows="8"
+                    ></textarea>
+                    <button id="predict-btn" class="predict-btn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        Analyze News
+                    </button>
+                </div>
+
+                <!-- Loading Animation -->
+                <div id="loading-section" class="loading-section hidden">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">Analyzing with AI models...</p>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-section" class="results-section hidden">
+                    <div class="result-card">
+                        <h3 class="result-title">Analysis Results</h3>
+                        
+                        <div id="final-prediction" class="final-prediction">
+                            <span class="prediction-label">Final Prediction</span>
+                            <span id="prediction-value" class="prediction-value">--</span>
+                        </div>
+
+                        <div class="model-details">
+                            <div class="model-item">
+                                <span class="model-name">SVM Prediction</span>
+                                <span id="svm-result" class="model-result">--</span>
+                            </div>
+                            <div class="model-item">
+                                <span class="model-name">RNN Prediction</span>
+                                <span id="rnn-result" class="model-result">--</span>
+                            </div>
+                            <div class="model-item">
+                                <span class="model-name">Final Decision</span>
+                                <span id="voting-result" class="model-result highlight">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About the Project</h2>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                    </div>
+                    <h3>What is Fake News?</h3>
+                    <p>Fake news refers to false or misleading information presented as legitimate news. It can spread rapidly through social media and other online platforms, causing misinformation and potentially harmful consequences.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Why Detection Matters</h3>
+                    <p>Detecting fake news is crucial for maintaining information integrity, protecting democratic processes, preventing public panic, and ensuring people make decisions based on accurate information.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>SVM Model</h3>
+                    <p>Support Vector Machine (SVM) is a supervised learning algorithm that analyzes data for classification. It works by finding the optimal hyperplane that best separates different classes in the feature space.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <h3>RNN Model</h3>
+                    <p>Recurrent Neural Networks (RNN) are designed to recognize patterns in sequences of data. They are particularly effective for text analysis as they can understand context and word relationships in news articles.</p>
+                </div>
+
+                <div class="about-card wide">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Ensemble Majority Voting</h3>
+                    <p>Our system combines predictions from both SVM and RNN models using Majority Voting. This ensemble approach improves accuracy and robustness by leveraging the strengths of both traditional machine learning and deep learning techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works-section">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Input News Article</h3>
+                        <p>Paste the news article text you want to verify into the input field.</p>
+                    </div>
+                </div>
+
+                <div class="step-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>AI Analysis</h3>
+                        <p>Our SVM and RNN models analyze the text using advanced NLP techniques.</p>
+                    </div>
+                </div>
+
+                <div class="step-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Get Results</h3>
+                        <p>Receive the final prediction based on majority voting from both models.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Fake News Detection System</h4>
+                    <p>An AI-powered solution for detecting misinformation in news articles.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Project Details</h4>
+                    <p><strong>Group:</strong> Group 7</p>
+                    <p><strong>Project:</strong> Fake News Detection System</p>
+                    <p><strong>Developed for:</strong> Academic Submission</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fake News Detection System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
